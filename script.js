@@ -57,7 +57,10 @@ document.querySelectorAll('.journey-link').forEach(link => {
     target?.focus({ preventScroll: true });
   });
 });
-window.addEventListener('hashchange', () => revealJourneyTarget(location.hash));
+window.addEventListener('hashchange', () => {
+  const selected = document.querySelector('.journey-link[aria-current="location"]');
+  if (selected?.hash !== location.hash) revealJourneyTarget(location.hash);
+});
 revealJourneyTarget(location.hash);
 
 let printState = null;
