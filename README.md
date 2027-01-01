@@ -6,11 +6,11 @@
 
 ## 구성
 
-- **Intro**: 현재 직무, 소개, 모의해킹·웹/앱 취약점 진단·AI/LLM 보안·Red Team 관심 영역
-- **Experience & Research**: 앞으로 공개할 경험·개인 연구 기록을 위한 구역
-- **Projects**: PenTri, OvenForge, OWASP Top 10 한국어 번역, Top10 Mapping Reporter
-- **Learning**: 기존 교육·실습 기록과 BHPT 학습 현황
-- **Certificates**: TOEIC 900, 네트워크 관리사 2급, 정보처리기사의 이름과 취득일
+- **소개**: 현재 직무, 소개, 모의해킹·웹/앱 취약점 진단·AI/LLM 보안·Red Team 관심 영역
+- **프로젝트**: PenTri, OvenForge, OWASP Top 10 한국어 번역, Top10 Mapping Reporter
+- **경험·연구**: 앞으로 공개할 경험·개인 연구 기록을 위한 구역
+- **학습**: 기존 교육·실습 기록과 BHPT 학습 현황
+- **자격**: TOEIC 900, 네트워크 관리사 2급, 정보처리기사의 이름과 취득일
 
 회사·고객사 컨설팅 내역은 공개하지 않습니다. 현재 수행한 업무와 학습·관심 영역을 구분하여 기록합니다.
 
@@ -26,7 +26,16 @@ python -m http.server 8000 --bind 127.0.0.1
 
 브라우저에서 http://127.0.0.1:8000 을 엽니다. GitHub Pages의 저장소 하위 경로(`/portfolio/`)에서도 동작하도록 로컬 파일은 상대 경로를 사용합니다. 배포 소스는 저장소의 **Settings → Pages**에서 확인합니다.
 
-콘텐츠는 `index.html`, 색상·레이아웃은 `styles.css`에서 관리합니다. 모바일 메뉴와 현재 섹션 표시는 `script.js`에서 처리합니다. JavaScript 없이도 모든 콘텐츠와 탐색 링크를 사용할 수 있습니다.
+콘텐츠는 `index.html`, 색상·레이아웃은 `styles.css`에서 관리합니다. `script.js`는 목차에서 현재 섹션을 표시합니다. 목차는 모바일에서도 항상 표시되며 JavaScript 없이 모든 콘텐츠와 탐색 링크를 사용할 수 있습니다.
+
+## 디자인 참고
+
+과거 개인 포트폴리오의 문서 구성과 읽기 방식을 참고했습니다.
+
+- [Jason Santa Maria의 v4 포트폴리오 보존본](https://v4.jasonsantamaria.com/portfolio/): 작은 작품 이미지, 명확한 제목, 일반적인 텍스트 링크.
+- [Daniel Eden의 2021년 회고에 수록된 과거 사이트 기록](https://daneden.me/blog/2021/redesign): 개인 소개와 작업이 중심이 되는 구성, 간결한 목차와 구분선.
+
+이 사이트는 왼쪽의 이름·목차·연락처와 오른쪽의 본문으로 구성합니다. 주황색은 이름 표기와 링크에 사용하고, 프로젝트는 기존 이미지를 작은 썸네일로 둔 목록으로 표시합니다. 다른 사이트의 코드나 이미지 자산은 사용하지 않습니다.
 
 ## 공개 프로젝트
 

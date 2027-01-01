@@ -3,131 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="웹·앱 취약점 진단을 수행하는 보안 컨설턴트 김주형의 포트폴리오. 직접 개발한 보안 도구, 공개 연구와 학습 기록을 소개합니다." />
-  <meta name="theme-color" content="#171715" />
-  <title>김주형 · OSQZ — Security Portfolio</title>
+  <meta name="description" content="보안 컨설턴트 김주형의 개인 포트폴리오. 웹·앱 취약점 진단, 직접 개발한 보안 도구와 공개 학습 기록을 소개합니다." />
+  <meta name="theme-color" content="#20201e" />
+  <title>김주형 · OSQZ — 보안 컨설턴트</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#intro" aria-label="OSQZ, 소개로 이동">O<span class="wordmark-accent">SQZ</span><span class="wordmark-period" aria-hidden="true">.</span></a>
-      <span class="header-caption">SECURITY PORTFOLIO</span>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="메뉴 열기">
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-      </button>
-      <nav id="site-navigation" class="site-nav" aria-label="주요 메뉴">
-        <a class="nav-link" href="#intro" aria-current="location">Intro</a>
-        <a class="nav-link" href="#research">Experience &amp; Research</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#learning">Learning</a>
-        <a class="nav-link" href="#certificates">Certificates</a>
+  <div class="page-layout">
+    <header class="sidebar">
+      <div class="identity">
+        <h1>김주형 <span class="handle">OSQZ</span></h1>
+        <p class="name-en">Kim Juhyeong</p>
+        <p class="occupation">보안 컨설턴트</p>
+      </div>
+      <nav class="site-nav" aria-label="목차">
+        <a class="nav-link" href="#intro" aria-current="location">소개</a>
+        <a class="nav-link" href="#projects">프로젝트</a>
+        <a class="nav-link" href="#research">경험·연구</a>
+        <a class="nav-link" href="#learning">학습</a>
+        <a class="nav-link" href="#certificates">자격</a>
       </nav>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <section id="intro" class="section section-intro" aria-labelledby="intro-heading">
-      <div class="container">
-        <div class="intro-layout">
-          <div class="intro-copy">
-            <p class="eyebrow"><span class="accent-rule" aria-hidden="true"></span>SECURITY CONSULTANT</p>
-            <div class="intro-name">
-              <h1 id="intro-heading">김주형</h1>
-              <span class="intro-name-en">KIM JUHYEONG</span>
-            </div>
-            <p class="intro-headline">취약점 너머의<br /><span>공격 흐름을 생각합니다.</span></p>
-            <div class="intro-description">
-              <p>웹·앱 취약점 진단을 수행하는 보안 컨설턴트입니다.</p>
-              <p>취약 여부를 판정하는 데서 더 나아가, 개별 취약점이 어떻게 연결되고 실제 피해로 이어질 수 있는지 공격자의 관점에서 고민합니다. 실무와 지속적인 학습을 통해 공격 흐름을 이해하고 검증하는 역량을 쌓고 있습니다.</p>
-            </div>
-            <div class="intro-links" aria-label="연락처와 공개 기록">
-              <a class="button-link" href="mailto:max5131004@gmail.com">이메일 <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://github.com/O-SQZ" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://o-sqz.tistory.com/" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <aside class="profile" aria-label="현재 직무와 학력">
-            <div class="profile-heading">
-              <span class="small-label">CURRENT ROLE</span>
-              <span class="employment-status"><span aria-hidden="true"></span>재직 중</span>
-            </div>
-            <p class="profile-period"><time datetime="2026-03">2026.03</time> ~</p>
-            <h2 class="profile-role">주임 컨설턴트</h2>
-            <p class="profile-team">모의해킹 Core</p>
-            <p class="profile-description">웹·소스코드·모바일·LLM 서비스<br class="desktop-break" /> 보안 진단</p>
-
-            <div class="profile-education">
-              <h2 class="small-label">EDUCATION</h2>
-              <p class="profile-degree">공학사 · 컴퓨터공학</p>
-              <p class="profile-detail">학점은행제 <span>2019 — 2025</span></p>
-              <p class="profile-course">goorm 교육 수료</p>
-              <p class="profile-detail">보안·개발 관련 실습 중심 교육 과정</p>
-            </div>
-          </aside>
+      <address class="contact">
+        <a class="contact-email" href="mailto:max5131004@gmail.com">max5131004@gmail.com</a>
+        <div class="contact-links">
+          <a href="https://github.com/O-SQZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://o-sqz.tistory.com/" target="_blank" rel="noopener noreferrer">Blog</a>
         </div>
+      </address>
+    </header>
 
-        <div class="focus-area" aria-labelledby="focus-heading">
-          <h2 id="focus-heading" class="small-label">AREAS OF FOCUS</h2>
-          <div class="focus-grid">
-            <article class="focus-card">
-              <span class="focus-number" aria-hidden="true">01</span>
-              <h3>모의해킹</h3>
-              <p>공격 시나리오와 영향도</p>
-            </article>
-            <article class="focus-card">
-              <span class="focus-number" aria-hidden="true">02</span>
-              <h3>웹/앱 취약점 진단</h3>
-              <p>웹·모바일 서비스 보안 진단</p>
-            </article>
-            <article class="focus-card">
-              <span class="focus-number" aria-hidden="true">03</span>
-              <h3>AI/LLM 보안</h3>
-              <p>LLM 서비스의 공격 표면</p>
-            </article>
-            <article class="focus-card">
-              <span class="focus-number" aria-hidden="true">04</span>
-              <h3>Red Team</h3>
-              <p>공격 흐름·취약점 연계 학습</p>
-            </article>
-          </div>
+    <main id="main" tabindex="-1">
+      <section id="intro" class="section introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">소개</h2>
+        <div class="intro-description">
+          <p>웹·앱 취약점 진단을 수행하는 보안 컨설턴트입니다.</p>
+          <p>취약 여부를 판정하는 데서 더 나아가, 개별 취약점이 어떻게 연결되고 실제 피해로 이어질 수 있는지 공격자의 관점에서 고민합니다. 실무와 지속적인 학습을 통해 공격 흐름을 이해하고 검증하는 역량을 쌓고 있습니다.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="research" class="section section-research" aria-labelledby="research-heading">
-      <div class="container section-split">
-        <header class="section-header">
-          <p class="eyebrow">PUBLIC RECORDS</p>
-          <h2 id="research-heading">Experience<br class="desktop-break" /> &amp; Research</h2>
-        </header>
-        <div class="research-placeholder">
-          <span class="research-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8v12H4z" /><path d="M8 12h8M8 15h5" /></svg>
-          </span>
+        <dl class="profile-facts">
           <div>
-            <h3>공개 기록을 준비하고 있습니다.</h3>
-            <p>공개 가능한 경험과 개인 연구를 이곳에 정리합니다.</p>
+            <dt>현재</dt>
+            <dd><strong>모의해킹 Core · 주임 컨설턴트</strong><span class="fact-date"><time datetime="2026-03">2026.03</time> ~</span><span class="fact-note">웹·소스코드·모바일·LLM 서비스 보안 진단</span></dd>
           </div>
-        </div>
-        <!-- 공개 경험·연구가 준비되면 research-placeholder를 사례 목록으로 교체합니다. -->
-      </div>
-    </section>
+          <div>
+            <dt>학력</dt>
+            <dd>컴퓨터공학 공학사 (학점은행제)<span class="fact-date">2019 — 2025</span></dd>
+          </div>
+          <div>
+            <dt>교육</dt>
+            <dd>goorm 교육 수료<span class="fact-note">보안·개발 관련 실습 중심 교육 과정</span></dd>
+          </div>
+          <div>
+            <dt>관심 분야</dt>
+            <dd><ul class="focus-list"><li>모의해킹</li><li>웹/앱 취약점 진단</li><li>AI/LLM 보안</li><li>Red Team</li></ul></dd>
+          </div>
+        </dl>
+      </section>
 
-    <section id="projects" class="section section-projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <header class="section-header section-header-wide">
-          <div><p class="eyebrow">TOOLS &amp; CONTRIBUTIONS</p><h2 id="projects-heading">Projects</h2></div>
-          <p class="section-description">직접 개발하는 보안 도구와<br />오픈소스에 기여한 작업들입니다.</p>
-        </header>
-        <div class="project-grid">
-          <article class="project-card">
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">프로젝트</h2>
+        <p class="section-note">개발 중인 보안 도구와 공개한 작업들입니다.</p>
+        <div class="project-list">
+          <article class="project-entry">
                 <div class="project-thumb">
                   <img loading="lazy" decoding="async" src="assets/projects/03_pentri.png" alt="PenTri Web Security Assistant" />
                 </div>
@@ -146,13 +85,13 @@
                 </div>
                 <div class="project-footer">
                   <a href="https://chromewebstore.google.com/detail/pentri/johfegfkdkpbckcekhmkkmhilpmlaeem" class="project-link" target="_blank" rel="noopener noreferrer">
-                    <span>Chrome Web Store ↗</span>
+                    <span>Chrome Web Store</span>
                   </a>
-                  <span class="project-status project-status-planning">v1.10</span>
+                  <span class="project-status">v1.10</span>
                 </div>
               </article>
 
-<article class="project-card">
+<article class="project-entry">
                 <div class="project-thumb">
                   <img loading="lazy" decoding="async" src="assets/projects/04_ovenforge.png" alt="Ovenforge Android Security Workbench" />
                 </div>
@@ -169,11 +108,11 @@
                 </div>
                 <div class="project-footer">
                   <span class="project-link project-link-disabled">비공개 프로젝트</span>
-                  <span class="project-status project-status-planning">개발 중</span>
+                  <span class="project-status">개발 중</span>
                 </div>
               </article>
 
-<article class="project-card">
+<article class="project-entry">
                 <div class="project-thumb">
                   <img loading="lazy" decoding="async" src="assets/projects/01_owasp.png" alt="OWASP Top 10 2025 Translation" />
                 </div>
@@ -195,15 +134,15 @@
                 <div class="project-footer">
                   <a href="https://github.com/O-SQZ/Top10-ko" class="project-link" target="_blank" rel="noopener noreferrer">
                     
-                    <span>View on GitHub</span>
+                    <span>GitHub</span>
                   </a>
-                  <span class="project-status project-status-done">
+                  <span class="project-status">
                     Fork · 번역 기여
                   </span>
                 </div>
               </article>
 
-<article class="project-card">
+<article class="project-entry">
                 <div class="project-thumb">
                   <img loading="lazy" decoding="async" src="assets/projects/02_top10_mapping_reporter.png" alt="Top10 Mapping Reporter" />
                 </div>
@@ -227,25 +166,26 @@
                   <a href="https://github.com/O-SQZ/Top10-Mapping-Reporter" class="project-link" target="_blank"
                     rel="noopener noreferrer">
                     
-                    <span>View on GitHub</span>
+                    <span>GitHub</span>
                   </a>
-                  <span class="project-status project-status-done">
+                  <span class="project-status">
                     v0.1 공개
                   </span>
                 </div>
               </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="learning" class="section section-learning" aria-labelledby="learning-heading">
-      <div class="container">
-        <header class="section-header section-header-wide">
-          <div><p class="eyebrow">CONTINUOUS LEARNING</p><h2 id="learning-heading">Learning</h2></div>
-          <p class="section-description">실습과 기록으로 쌓아가는<br />보안 학습 과정입니다.</p>
-        </header>
-        <div class="learning-grid">
-          <article class="learning-card">
+      <section id="research" class="section" aria-labelledby="research-heading">
+        <h2 id="research-heading">경험·연구</h2>
+        <p class="section-note research-placeholder">공개할 수 있는 경험과 개인 연구 기록을 정리할 예정입니다.</p>
+        <!-- 공개 기록이 준비되면 이 안내를 사례 목록으로 교체합니다. -->
+      </section>
+
+      <section id="learning" class="section" aria-labelledby="learning-heading">
+        <h2 id="learning-heading">학습</h2>
+        <div class="learning-list">
+          <article class="learning-entry">
                 <div class="learning-thumb">
                   <img loading="lazy" decoding="async" src="assets/learning/01_linux.png" alt="리눅스 서버 해킹과 보안 썸네일" class="learning-thumb-img" />
                 </div>
@@ -273,7 +213,7 @@
                     <a class="learning-link"
                       href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5B%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9%EC%9C%BC%EB%A1%9C%20%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94%20%EB%A6%AC%EB%88%85%EC%8A%A4%20%EC%84%9C%EB%B2%84%20%ED%95%B4%ED%82%B9%EA%B3%BC%20%EB%B3%B4%EC%95%88%5D%20%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0"
                       target="_blank" rel="noopener noreferrer">
-                      학습 기록 보기 ↗
+                      학습 기록 보기
                     </a>
                     <span class="learning-status learning-status-complete">
                       완료
@@ -282,7 +222,7 @@
                 </div>
               </article>
 
-<article class="learning-card">
+<article class="learning-entry">
                 <div class="learning-thumb">
                   <img loading="lazy" decoding="async" src="assets/learning/02_goorm.png" alt="구름 썸네일" class="learning-thumb-img" />
                 </div>
@@ -310,7 +250,7 @@
                   <div class="learning-footer">
                     <a class="learning-link" href="https://deepdive.goorm.io/informationsecurity" target="_blank"
                       rel="noopener noreferrer">
-                      과정 소개 보기 ↗
+                      과정 소개 보기
                     </a>
                     <span class="learning-status learning-status-complete">
                       수료
@@ -319,7 +259,7 @@
                 </div>
               </article>
 
-<article class="learning-card">
+<article class="learning-entry">
                 <div class="learning-thumb">
                   <img loading="lazy" decoding="async" src="assets/learning/03_knockon.png" alt="knockon 썸네일" class="learning-thumb-img" />
                 </div>
@@ -348,7 +288,7 @@
                     <a class="learning-link"
                       href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5BKnockOn%20Bootcamp%203%EA%B8%B0%5D%20%EB%94%B0%EB%9D%BC%EC%9E%A1%EA%B8%B0"
                       target="_blank" rel="noopener noreferrer">
-                      학습 기록 보기 ↗
+                      학습 기록 보기
                     </a>
                     <span class="learning-status learning-status-complete">
                       수료
@@ -357,7 +297,7 @@
                 </div>
               </article>
 
-<article class="learning-card">
+<article class="learning-entry">
                 <div class="learning-thumb">
                   <img loading="lazy" decoding="async" src="https://cdn.inflearn.com/public/courses/332385/cover/ebc3a123-0683-4a4b-9891-acba59249eb4/332385.png?f=avif&amp;w=295"
                     alt="BHPT - 호스트 기반 모의해킹 기초 썸네일" class="learning-thumb-img" />
@@ -387,7 +327,7 @@
                     <a class="learning-link"
                       href="https://www.inflearn.com/course/%ED%98%B8%EC%8A%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9-%EA%B8%B0%EC%B4%88"
                       target="_blank" rel="noopener noreferrer">
-                      강의 링크 보기 ↗
+                      강의 링크 보기
                     </a>
                     <span class="learning-status learning-status-progress">
                       학습 중
@@ -396,15 +336,10 @@
                 </div>
               </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="certificates" class="section section-certificates" aria-labelledby="certificates-heading">
-      <div class="container section-split">
-        <header class="section-header">
-          <p class="eyebrow">QUALIFICATIONS</p>
-          <h2 id="certificates-heading">Certificates</h2>
-        </header>
+      <section id="certificates" class="section" aria-labelledby="certificates-heading">
+        <h2 id="certificates-heading">자격</h2>
         <ul class="certificate-list">
           <li class="certificate-item">
             <span class="certificate-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg></span>
@@ -422,25 +357,12 @@
             <time datetime="2026-06-12" aria-label="취득일 2026년 6월 12일">2026.06.12</time>
           </li>
         </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-contact">
-        <p class="small-label">CONTACT</p>
-        <a href="mailto:max5131004@gmail.com">max5131004@gmail.com <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footer-meta">
-        <div class="footer-links">
-          <a href="https://github.com/O-SQZ" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://o-sqz.tistory.com/" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true">↗</span></a>
-          <a href="#intro">맨 위로 <span aria-hidden="true">↑</span></a>
-        </div>
-        <p>© OSQZ. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+      </section>
+      <footer class="site-footer">
+        <p>© OSQZ</p>
+        <a href="#intro">맨 위로</a>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
