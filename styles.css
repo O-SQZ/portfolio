@@ -32,7 +32,7 @@ main:focus { outline: none; }
 .brand-mark { display: block; width: 88px; height: 88px; margin-bottom: 18px; }
 .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
 .identity-copy { min-width: 0; }
-.identity h1 { font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif; font-size: 36px; font-weight: 500; letter-spacing: -.045em; }
+.identity h1 { font-family: inherit; font-size: 36px; font-weight: 600; letter-spacing: -.03em; }
 .handle { display: block; margin-top: 7px; color: var(--orange); font: 20px/1.5 Georgia, "Times New Roman", serif; letter-spacing: 0; }
 .name-en { margin-top: 2px; font-size: 14px; color: var(--quiet); }
 .occupation { margin-top: 18px; font-size: 15px; }
@@ -49,7 +49,7 @@ main:focus { outline: none; }
 .contact a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; color: var(--orange); text-decoration: none; }
 .contact a:hover { opacity: .8; }
 .icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; color: var(--orange); }
-html[lang="en"] .identity h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; letter-spacing: -.035em; }
+html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 
 /* Plain headings and compact factual records. */
 .section + .section { margin-top: 66px; padding-top: 29px; border-top: 3px solid var(--section-rule); }
