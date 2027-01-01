@@ -29,45 +29,47 @@ window.addEventListener("load", requestUpdate);
 // Both language versions are real pages; preserve the reading position on swap.
 document.querySelectorAll(".language-link").forEach((link) => {
   link.addEventListener("click", () => {
-    link.hash = links.find((item) => item.getAttribute("aria-current") === "location")?.hash || "#intro";
+    const target = document.getElementById(location.hash.slice(1));
+    const bounds = target?.getBoundingClientRect();
+    const detailVisible = target?.matches('.project-entry, .learning-record, .certificate-item') && bounds.bottom > 0 && bounds.top < innerHeight;
+    link.hash = detailVisible ? location.hash : links.find((item) => item.getAttribute("aria-current") === "location")?.hash || "#intro";
   });
 });
 updateNavigation();
 
-// The roadmap also works with native scrolling when JavaScript is disabled.
-const roadmap = document.querySelector('.roadmap-viewport');
-const roadmapActions = document.querySelector('.roadmap-actions');
-if (roadmap && roadmapActions) {
-  const previous = roadmapActions.querySelector('.roadmap-previous');
-  const next = roadmapActions.querySelector('.roadmap-next');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const updateRoadmap = () => {
-    const remaining = roadmap.scrollWidth - roadmap.clientWidth - roadmap.scrollLeft;
-    previous.disabled = roadmap.scrollLeft <= 2;
-    next.disabled = remaining <= 2;
-    roadmapActions.hidden = roadmap.scrollWidth <= roadmap.clientWidth + 2;
-  };
-  const scrollRoadmap = (direction) => {
-    const items = Array.from(roadmap.querySelectorAll('.roadmap-step'));
-    const distance = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : roadmap.clientWidth;
-    roadmap.scrollBy({ left: direction * distance, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  };
-  previous.addEventListener('click', () => scrollRoadmap(-1));
-  next.addEventListener('click', () => scrollRoadmap(1));
-  roadmap.addEventListener('scroll', updateRoadmap, { passive: true });
-  roadmap.addEventListener('keydown', (event) => {
-    if (event.target !== roadmap || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      scrollRoadmap(event.key === 'ArrowRight' ? 1 : -1);
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault();
-      roadmap.scrollTo({ left: event.key === 'Home' ? 0 : roadmap.scrollWidth, behavior: 'instant' });
-    }
+// Native disclosures are open in the source so every record also prints without JS.
+const learningRecords = Array.from(document.querySelectorAll('.learning-record'));
+learningRecords.forEach(record => { record.open = false; });
+
+function revealJourneyTarget(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (target?.matches('.learning-record')) target.open = true;
+  document.querySelectorAll('.journey-link').forEach(link => {
+    if (link.hash === hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
-  new ResizeObserver(updateRoadmap).observe(roadmap);
-  updateRoadmap();
+  return target;
 }
+
+document.querySelectorAll('.journey-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const target = revealJourneyTarget(link.hash);
+    target?.focus({ preventScroll: true });
+  });
+});
+window.addEventListener('hashchange', () => revealJourneyTarget(location.hash));
+revealJourneyTarget(location.hash);
+
+let printState = null;
+window.addEventListener('beforeprint', () => {
+  if (!printState) printState = learningRecords.map(record => record.open);
+  learningRecords.forEach(record => { record.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  if (!printState) return;
+  learningRecords.forEach((record, index) => { record.open = printState[index]; });
+  printState = null;
+});
 
 const printButton = document.querySelector('.print-button');
 if (printButton) {
