@@ -1,731 +1,119 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8" />
-  <title>OSQZ • Security Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="보안 컨설턴트 김주형의 개인 포트폴리오. 웹·앱 취약점 진단, 직접 개발한 보안 도구와 공개 학습 기록을 소개합니다." />
+  <meta name="theme-color" content="#20201e" />
+  <title>김주형 · OSQZ — 보안 컨설턴트</title>
+  <link rel="icon" href="assets/OSQZ_logo.png" type="image/png" />
+  <link rel="alternate" hreflang="ko" href="https://o-sqz.github.io/portfolio/" />
+  <link rel="alternate" hreflang="en" href="https://o-sqz.github.io/portfolio/en.html" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <!-- 상단 네비게이션 -->
-  <header class="top-nav">
-    <div class="nav-left">
-      <span class="nav-logo-dot"></span>
-      <span class="nav-title">
-        <span class="nav-title-brand">OSQZ</span>
-        <span class="nav-title-sub">SECURITY PORTFOLIO</span>
-      </span>
-    </div>
-
-    <!-- 모바일용 햄버거 -->
-    <button class="nav-menu-button" aria-label="Open navigation">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="nav-links">
-      <a href="#intro" class="nav-link nav-link-active">Intro</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#learning" class="nav-link">Learning</a>
-      <a href="#certificates" class="nav-link">Certificate</a>
-      <a href="#achievements" class="nav-link">Achievements</a>
-    </nav>
-  </header>
-
-  <main id="page">
-    <!-- INTRO SECTION -->
-    <section id="intro" class="section section-intro">
-      <div class="section-inner">
-        <!-- 상태 뱃지 -->
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span class="status-text">재직 중 · Currently employed</span>
-        </div>
-
-        <div class="intro-layout">
-          <div class="intro-slide intro-slide-main">
-            <div class="intro-name-row">
-              <h1 class="intro-name-kr">김주형</h1>
-              <span class="intro-name-en">KIM JUHYEONG</span>
-            </div>
-
-            <div class="intro-tags">
-              <span class="tag-pentest">모의해킹</span>
-              <span class="tag-web">웹 보안</span>
-              <span class="tag-auto">진단 도구 개발</span>
-              <span class="tag-se">AI·LLM 보안</span>
-            </div>
-
-            <p class="intro-lead">
-              웹·모바일·LLM 서비스의 취약점을 진단하고, 개별 취약점이 실제 권한 침해와 데이터 접근으로 이어지는 경로를 검증합니다.
-            </p>
-
-            <hr class="intro-divider" />
-
-            <p class="intro-current">
-              공개 보안 기준을 현장에서 판정 가능한 절차로 재구성하고, 반복되는 진단 작업을 실무에서 검증 가능한 도구로 옮기고 있습니다.
-            </p>
-
-            <!-- 링크 뱃지 -->
-            <div class="intro-links">
-              <a href="mailto:max5131004@gmail.com" class="chip" target="_blank">
-                <span class="chip-icon-circle">
-                  <img src="assets/icon-gmail.png" alt="Gmail" />
-                </span>
-                <span>이메일</span>
-              </a>
-              <a href="https://github.com/O-SQZ" class="chip" target="_blank" rel="noreferrer">
-                <span class="chip-icon-circle">
-                  <img src="assets/icon-github.png" alt="GitHub" />
-                </span>
-                <span>GitHub</span>
-              </a>
-              <a href="https://o-sqz.tistory.com/" class="chip" target="_blank" rel="noreferrer">
-                <span class="chip-icon-circle">
-                  <img src="assets/icon-tistory.png" alt="Tistory" />
-                </span>
-                <span>Blog</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="intro-slide intro-slide-stack">
-            <section class="stack">
-              <h2 class="stack-title">TECH STACK</h2>
-
-              <div class="stack-group">
-                <h3 class="stack-subtitle">Frontend</h3>
-                <div class="stack-icons">
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&amp;logo=html5&amp;logoColor=white"
-                    alt="HTML5" />
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&amp;logo=css3&amp;logoColor=white"
-                    alt="CSS3" />
-                </div>
-              </div>
-
-              <div class="stack-group">
-                <h3 class="stack-subtitle">Backend</h3>
-                <div class="stack-icons">
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=Python&amp;logoColor=white"
-                    alt="Python" />
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black"
-                    alt="JavaScript" />
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/Flask-000000?style=flat-square&amp;logo=flask&amp;logoColor=white"
-                    alt="Flask" />
-                </div>
-              </div>
-
-              <div class="stack-group">
-                <h3 class="stack-subtitle">Tools</h3>
-                <div class="stack-icons">
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&amp;logo=linux&amp;logoColor=black"
-                    alt="Linux" />
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/Burp%20Suite-FF7043?style=flat-square&amp;logo=burpsuite&amp;logoColor=white"
-                    alt="Burp Suite" />
-                  <img class="stack-badge" src="https://img.shields.io/badge/Nmap-0050A0?style=flat-square"
-                    alt="Nmap" />
-                  <img class="stack-badge"
-                    src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white"
-                    alt="Wireshark" />
-                  <img class="stack-badge" src="https://img.shields.io/badge/OWASP%20ZAP-000000?style=flat-square"
-                    alt="OWASP ZAP" />
-                  <img class="stack-badge" src="https://img.shields.io/badge/MITRE%20ATT%26CK-CC0000?style=flat-square"
-                    alt="MITRE ATT&amp;CK" />
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <aside class="intro-slide intro-slide-profile intro-profile" aria-label="Profile">
-            <div class="profile-avatar">
-              <img src="assets/OSQZ_logo.png" alt="OSQZ logo" />
-            </div>
-
-            <div class="profile-block">
-              <h2 class="profile-title">EXPERIENCE</h2>
-              <div class="profile-item">
-                <div class="profile-item-title">모의해킹 Core · 주임연구원</div>
-                <div class="profile-item-desc">웹·소스코드·모바일·LLM 서비스 보안 진단</div>
-              </div>
-              <div class="profile-item">
-                <div class="profile-item-title">goorm 교육 수료</div>
-                <div class="profile-item-desc">
-                  보안·개발 관련 실습 중심 교육 과정
-                </div>
-              </div>
-              <div class="profile-item">
-                <div class="profile-item-title">Knockon Web 보안 교육 수료</div>
-                <div class="profile-item-desc profile-item-desc-nowrap">
-                  Web Hacking Wargame 기반 웹 취약점 분석 및 실습
-                </div>
-              </div>
-            </div>
-
-            <hr class="profile-divider" />
-
-            <div class="profile-block">
-              <h2 class="profile-title">EDUCATION</h2>
-              <div class="profile-item">
-                <div class="profile-item-title">
-                  공학사 (학점은행제) · 컴퓨터공학
-                </div>
-                <div class="profile-item-desc">2019 - 2025</div>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="intro-mobile-indicator">
-          <span class="indicator-dot indicator-dot-active"></span>
-          <span class="indicator-dot"></span>
-          <span class="indicator-dot"></span>
-        </div>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="page-layout">
+    <header class="sidebar">
+      <div class="identity">
+        <a class="brand-mark" href="#intro" aria-label="OSQZ 소개"><img src="assets/OSQZ_logo.png" width="415" height="415" alt="OSQZ 삼각형 로고" /></a>
+        <div class="identity-copy"><h1>김주형<span class="handle">OSQZ</span></h1><p class="name-en">Kim Juhyeong</p><p class="occupation">보안 컨설턴트</p></div>
       </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section section-projects">
-      <div class="section-inner">
-        <div class="projects-header">
-          <h2 class="section-heading">Projects</h2>
-          <p class="section-desc">
-            실제로 개발·배포했거나 결과물을 공개한 보안 프로젝트입니다.
-          </p>
-        </div>
-
-        <div class="project-carousel">
-          <button class="project-carousel-btn project-carousel-btn-prev" aria-label="Previous project">
-            ‹
-          </button>
-
-          <div class="project-window">
-            <div class="project-track">
-              <!-- 01. PenTri -->
-              <article class="project-card">
-                <div class="project-thumb">
-                  <img src="assets/projects/03_pentri.png" alt="PenTri Web Security Assistant" />
-                </div>
-                <div class="project-body">
-                  <h3 class="project-title">
-                    <a href="https://github.com/O-SQZ/pentri" target="_blank" rel="noreferrer">PenTri</a>
-                  </h3>
-                  <p class="project-desc">
-                    웹 보안 수동 진단 중 필요한 정보를 수집하고 정리하는 Chrome 확장 프로그램입니다.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tag-web">웹 보안</li>
-                    <li class="tag-auto">진단 보조</li>
-                    <li class="tag-etc">Chrome</li>
-                  </ul>
-                </div>
-                <div class="project-footer">
-                  <a href="https://chromewebstore.google.com/detail/pentri/johfegfkdkpbckcekhmkkmhilpmlaeem" class="project-link" target="_blank" rel="noreferrer">
-                    <span>Chrome Web Store ↗</span>
-                  </a>
-                  <span class="project-status project-status-planning">v1.10 심사 중</span>
-                </div>
-              </article>
-
-              <!-- 02. OvenForge -->
-              <article class="project-card">
-                <div class="project-thumb">
-                  <img src="assets/projects/04_ovenforge.png" alt="Ovenforge Android Security Workbench" />
-                </div>
-                <div class="project-body">
-                  <h3 class="project-title">OvenForge</h3>
-                  <p class="project-desc">
-                    ADB 연결, 프로젝트 관리와 기초 정적 분석을 지원하는 Android 보안 진단 도구입니다.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tag-web">Android</li>
-                    <li class="tag-auto">정적 분석</li>
-                    <li class="tag-etc">개인 프로젝트</li>
-                  </ul>
-                </div>
-                <div class="project-footer">
-                  <span class="project-link project-link-disabled">비공개 개발 중</span>
-                  <span class="project-status project-status-planning">Private Alpha</span>
-                </div>
-              </article>
-
-              <!-- 03. OWASP 2025 번역 -->
-              <article class="project-card">
-                <div class="project-thumb">
-                  <img src="assets/projects/01_owasp.png" alt="OWASP Top 10 2025 Translation" />
-                </div>
-                <div class="project-body">
-                  <h3 class="project-title">
-                    <a href="https://github.com/O-SQZ/Top10-ko" target="_blank" rel="noreferrer">
-                      OWASP Top 10 2025 한국어 번역
-                    </a>
-                  </h3>
-                  <p class="project-desc">
-                    OWASP Top 10 2025 한국어 번역과 검수에 기여한 포크 저장소입니다.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tag-web">웹 보안</li>
-                    <li class="tag-etc">GitHub</li>
-                    <li class="tag-etc">OWASP</li>
-                  </ul>
-                </div>
-                <div class="project-footer">
-                  <a href="https://github.com/O-SQZ/Top10-ko" class="project-link" target="_blank" rel="noreferrer">
-                    <span class="project-link-icon"></span>
-                    <span>View on GitHub</span>
-                  </a>
-                  <span class="project-status project-status-done">
-                    Fork · 번역 기여
-                  </span>
-                </div>
-              </article>
-
-              <!-- 04. Top10 Mapping Reporter -->
-              <article class="project-card">
-                <div class="project-thumb">
-                  <img src="assets/projects/02_top10_mapping_reporter.png" alt="Top10 Mapping Reporter" />
-                </div>
-                <div class="project-body">
-                  <h3 class="project-title">
-                    <a href="https://github.com/O-SQZ/Top10-Mapping-Reporter" target="_blank" rel="noreferrer">
-                      Top10 Mapping Reporter
-                    </a>
-                  </h3>
-                  <p class="project-desc">
-                    웹 서비스에서 확인 가능한 보안 설정을 점검하고, 근거를 OWASP Top 10 2025 항목에 매핑하는 CLI 도구입니다.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tag-web">웹 보안</li>
-                    <li class="tag-auto">자동화</li>
-                    <li class="tag-etc">GitHub</li>
-                    <li class="tag-etc">OWASP</li>
-                  </ul>
-                </div>
-                <div class="project-footer">
-                  <a href="https://github.com/O-SQZ/Top10-Mapping-Reporter" class="project-link" target="_blank"
-                    rel="noreferrer">
-                    <span class="project-link-icon"></span>
-                    <span>View on GitHub</span>
-                  </a>
-                  <span class="project-status project-status-done">
-                    v0.1 공개
-                  </span>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <button class="project-carousel-btn project-carousel-btn-next" aria-label="Next project">
-            ›
-          </button>
-        </div>
+      <nav class="language-switch" aria-label="언어 선택">
+        <a class="language-link" href="index.html" lang="ko" hreflang="ko" aria-current="page">한국어</a><span aria-hidden="true">/</span><a class="language-link" href="en.html" lang="en" hreflang="en">English</a>
+      </nav>
+      <address class="contact" aria-label="연락처">
+        <a class="contact-email" href="mailto:max5131004@gmail.com" aria-label="메일 보내기" title="메일 보내기"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.5 3h19A2.5 2.5 0 0 1 24 5.5v.2l-11.2 7.15a1.5 1.5 0 0 1-1.6 0L0 5.7v-.2A2.5 2.5 0 0 1 2.5 3ZM0 8.1l10.1 6.45a3.5 3.5 0 0 0 3.8 0L24 8.1v10.4a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 18.5Z"/></svg></a>
+        <a class="contact-service" href="https://github.com/O-SQZ" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor"/></svg></a>
+        <a class="contact-service" href="https://o-sqz.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="Tistory 블로그" title="Tistory"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 3a3 3 0 1 0 6 0 3 3 0 0 0-6 0m9 18a3 3 0 1 0 6 0 3 3 0 0 0-6 0m0-9a3 3 0 1 0 6 0 3 3 0 0 0-6 0m0-9a3 3 0 1 0 6 0 3 3 0 0 0-6 0m9 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0" fill="#d5d2c9"/><circle cx="12" cy="12" r="3" fill="#ee9a59"/><circle cx="12" cy="21" r="3" fill="#ee9a59"/></svg></a>
+      </address>
+      <nav class="site-nav" aria-label="목차"><a class="nav-link" href="#intro" aria-current="location">소개</a><a class="nav-link" href="#projects">프로젝트</a><a class="nav-link" href="#research">경험·연구</a><a class="nav-link" href="#learning">학습</a><a class="nav-link" href="#certificates">자격</a></nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="intro" class="section introduction" aria-labelledby="intro-heading">
+        <div class="section-heading"><svg class="icon section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="4.5" fill="currentColor"/><path fill="currentColor" d="M2 22v-1a10 10 0 0 1 20 0v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/></svg><h2 id="intro-heading">소개</h2></div>
+        <div class="intro-description"><p>웹·앱 취약점 진단을 수행하는 보안 컨설턴트입니다.</p><p>취약 여부를 판정하는 데서 더 나아가, 개별 취약점이 어떻게 연결되고 실제 피해로 이어질 수 있는지 공격자의 관점에서 고민합니다. 실무와 지속적인 학습을 통해 공격 흐름을 이해하고 검증하는 역량을 쌓고 있습니다.</p></div>
+        <dl class="profile-facts">
+          <div><dt>현재</dt><dd><strong>모의해킹 Core · 주임 컨설턴트</strong><span class="fact-date"><time datetime="2026-03">2026.03 ~</time></span><span class="fact-note">웹·소스코드·모바일·LLM 서비스 보안 진단</span></dd></div>
+          <div><dt>학력</dt><dd>컴퓨터공학 공학사 (학점은행제)<span class="fact-date">2019 — 2025</span></dd></div>
+          <div><dt>교육</dt><dd>goorm 교육 수료<span class="fact-note">보안·개발 관련 실습 중심 교육 과정</span></dd></div>
+          <div><dt>관심 분야</dt><dd><ul class="focus-list"><li>모의해킹</li><li>웹/앱 취약점 진단</li><li>AI/LLM 보안</li><li>Red Team</li></ul></dd></div>
+        </dl>
+      </section>
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-heading"><svg class="icon section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1h8a2 2 0 0 1 2 2v2h-3V4H9v1H6V3a2 2 0 0 1 2-2ZM2 6h20a2 2 0 0 1 2 2v4H0V8a2 2 0 0 1 2-2ZM0 14h9v2h6v-2h9v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2ZM10.5 11h3v3h-3Z"/></svg><h2 id="projects-heading">프로젝트</h2></div><p class="section-note">개발 중인 보안 도구와 공개한 작업들입니다.</p><div class="project-list"><article class="project-entry">
+      <div class="project-thumb" aria-hidden="true"><img src="assets/projects/pentri-mark.png" width="1254" height="1254" alt="" loading="lazy" decoding="async" /><span class="thumb-name">PenTri</span></div>
+      <div class="project-body"><h3 class="project-title"><a href="https://github.com/O-SQZ/pentri" target="_blank" rel="noopener noreferrer">PenTri</a></h3>
+        <p class="project-desc">웹 보안 수동 진단 중 필요한 정보를 수집하고 정리하는 Chrome 확장 프로그램입니다.</p>
+        <ul class="project-tags"><li>웹 보안</li><li>진단 보조</li><li>Chrome</li></ul>
       </div>
-    </section>
-
-    <!-- LEARNING SECTION -->
-    <section id="learning" class="section section-learning">
-      <div class="section-inner">
-        <header class="learning-header">
-          <h2 class="section-heading">Learning</h2>
-          <p class="section-desc">
-            수강한 교육, 강의, 자체 학습 과정을 정리한 섹션입니다.
-        </header>
-
-        <!-- 필터 / 정렬 -->
-        <div class="learning-controls">
-          <div class="learning-control-group">
-            <label for="learningTagFilter">태그</label>
-            <select id="learningTagFilter">
-              <option value="all">전체</option>
-              <option value="모의해킹">모의해킹</option>
-              <option value="웹">웹</option>
-              <option value="네트워크">네트워크</option>
-              <option value="리눅스">리눅스</option>
-            </select>
-          </div>
-
-          <div class="learning-control-group">
-            <label for="learningSort">정렬</label>
-            <select id="learningSort">
-              <option value="recent" selected>최신순</option>
-              <option value="oldest">오래된순</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 슬라이드 영역 -->
-        <div class="learning-carousel">
-          <button class="learning-carousel-btn learning-carousel-btn-prev" type="button" aria-label="이전 학습">
-            ‹
-          </button>
-
-          <div class="learning-window">
-            <div class="learning-track">
-              <!-- 카드 1 -->
-              <article class="learning-card" data-tags="모의해킹,리눅스" data-start="2024-08-26">
-                <div class="learning-thumb">
-                  <img src="assets/learning/01_linux.png" alt="리눅스 서버 해킹과 보안 썸네일" class="learning-thumb-img" />
-                </div>
-                <div class="learning-body">
-                  <div class="learning-meta">
-                    <span class="learning-period">2024.08.26 ~ 2024.10.29</span>
-                    <ul class="learning-tags">
-                      <li class="tag-pentest">모의해킹</li>
-                      <li class="tag-linux">리눅스</li>
-                    </ul>
-                  </div>
-                  <h3 class="learning-title">
-                    <a href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5B%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9%EC%9C%BC%EB%A1%9C%20%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94%20%EB%A6%AC%EB%88%85%EC%8A%A4%20%EC%84%9C%EB%B2%84%20%ED%95%B4%ED%82%B9%EA%B3%BC%20%EB%B3%B4%EC%95%88%5D%20%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0"
-                      target="_blank" rel="noreferrer">
-                      모의해킹으로 알아보는 리눅스 서버 해킹과 보안
-                    </a>
-                  </h3>
-                  <p class="learning-desc">
-                    리눅스 서버 환경을 직접 구축하고 SSH, 웹 서비스, 파일 권한 등
-                    핵심 요소를 중심으로 취약점 진단과 모의해킹 실습을 진행했습니다.
-                    각 단계별 공격·방어 과정을 블로그에 정리하며 리눅스 기반 인프라
-                    보안 개념을 정리했습니다.
-                  </p>
-                  <div class="learning-footer">
-                    <a class="learning-link"
-                      href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5B%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9%EC%9C%BC%EB%A1%9C%20%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94%20%EB%A6%AC%EB%88%85%EC%8A%A4%20%EC%84%9C%EB%B2%84%20%ED%95%B4%ED%82%B9%EA%B3%BC%20%EB%B3%B4%EC%95%88%5D%20%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0"
-                      target="_blank" rel="noreferrer">
-                      학습 기록 보기 ↗
-                    </a>
-                    <span class="learning-status learning-status-complete">
-                      완료
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 카드 2 -->
-              <article class="learning-card" data-tags="모의해킹,웹,네트워크,리눅스" data-start="2023-12-08">
-                <div class="learning-thumb">
-                  <img src="assets/learning/02_goorm.png" alt="구름 썸네일" class="learning-thumb-img" />
-                </div>
-                <div class="learning-body">
-                  <div class="learning-meta">
-                    <span class="learning-period">2023.12.08 ~ 2024.06.24</span>
-                    <ul class="learning-tags">
-                      <li class="tag-pentest">모의해킹</li>
-                      <li class="tag-web">웹</li>
-                      <li class="tag-network">네트워크</li>
-                      <li class="tag-linux">리눅스</li>
-                    </ul>
-                  </div>
-                  <h3 class="learning-title">
-                    <a href="https://deepdive.goorm.io/informationsecurity" target="_blank" rel="noreferrer">
-                      정보보호 전문가 양성 마스터 클래스 4회차
-                    </a>
-                  </h3>
-                  <p class="learning-desc">
-                    구름 정보보호 전문가 양성 마스터 클래스에 참여하여
-                    웹·네트워크·시스템·모의해킹 전반을 커리큘럼에 따라 학습했습니다.
-                    실습 위주의 과정과 팀 프로젝트를 통해 실무형 보안 분석 및
-                    리포트 작성 경험을 쌓았습니다.
-                  </p>
-                  <div class="learning-footer">
-                    <a class="learning-link" href="https://deepdive.goorm.io/informationsecurity" target="_blank"
-                      rel="noreferrer">
-                      과정 소개 보기 ↗
-                    </a>
-                    <span class="learning-status learning-status-complete">
-                      수료
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 카드 3 -->
-              <article class="learning-card" data-tags="모의해킹,웹,리눅스" data-start="2024-11-01">
-                <div class="learning-thumb">
-                  <img src="assets/learning/03_knockon.png" alt="knockon 썸네일" class="learning-thumb-img" />
-                </div>
-                <div class="learning-body">
-                  <div class="learning-meta">
-                    <span class="learning-period">2024.11.01 ~ 2025.02.05</span>
-                    <ul class="learning-tags">
-                      <li class="tag-pentest">모의해킹</li>
-                      <li class="tag-web">웹</li>
-                      <li class="tag-linux">리눅스</li>
-                    </ul>
-                  </div>
-                  <h3 class="learning-title">
-                    <a href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5BKnockOn%20Bootcamp%203%EA%B8%B0%5D%20%EB%94%B0%EB%9D%BC%EC%9E%A1%EA%B8%B0"
-                      target="_blank" rel="noreferrer">
-                      ELITE WHITE HACKER Bootcamp 3기
-                    </a>
-                  </h3>
-                  <p class="learning-desc">
-                    KnockOn Elite White Hacker Bootcamp 3기에 참여하여 웹 해킹 이론과
-                    워게임 풀이, 실무형 침해사고 분석 과정을 경험했습니다. 라즈베리파이로
-                    LAMP 서버를 구성하고 자체 제작 웹 서비스를 대상으로 취약점 진단과
-                    모의해킹을 수행했습니다.
-                  </p>
-                  <div class="learning-footer">
-                    <a class="learning-link"
-                      href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5BKnockOn%20Bootcamp%203%EA%B8%B0%5D%20%EB%94%B0%EB%9D%BC%EC%9E%A1%EA%B8%B0"
-                      target="_blank" rel="noreferrer">
-                      학습 기록 보기 ↗
-                    </a>
-                    <span class="learning-status learning-status-complete">
-                      수료
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 카드 4 -->
-              <article class="learning-card" data-tags="모의해킹,웹,네트워크,리눅스" data-start="2026-01-18">
-                <div class="learning-thumb">
-                  <img
-                    src="https://cdn.inflearn.com/public/courses/332385/cover/ebc3a123-0683-4a4b-9891-acba59249eb4/332385.png?f=avif&amp;w=295"
-                    alt="BHPT - 호스트 기반 모의해킹 기초 썸네일" class="learning-thumb-img" loading="lazy" />
-                </div>
-                <div class="learning-body">
-                  <div class="learning-meta">
-                    <span class="learning-period">2026.01.18 ~</span>
-                    <ul class="learning-tags">
-                      <li class="tag-pentest">모의해킹</li>
-                      <li class="tag-web">웹</li>
-                      <li class="tag-network">네트워크</li>
-                      <li class="tag-linux">리눅스</li>
-                    </ul>
-                  </div>
-                  <h3 class="learning-title">
-                    <a href="https://www.inflearn.com/course/%ED%98%B8%EC%8A%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9-%EA%B8%B0%EC%B4%88"
-                      target="_blank" rel="noreferrer">
-                      BHPT - 호스트 기반 모의해킹 기초
-                    </a>
-                  </h3>
-                  <p class="learning-desc">
-                    실제 공격자들이 사이버 공격을 어떻게 진행하는지 궁금하셨나요?
-                    BHPT는 온-디맨드(On-demand) 랩(Lab)을 활용해 특정 호스트를 대상으로
-                    모의해킹을 수행하며 취약점을 발견·공격·보고·대응하는 방법론을 배우는
-                    실습 위주의 종합 강의입니다.
-                  </p>
-                  <div class="learning-footer">
-                    <a class="learning-link"
-                      href="https://www.inflearn.com/course/%ED%98%B8%EC%8A%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9-%EA%B8%B0%EC%B4%88"
-                      target="_blank" rel="noreferrer">
-                      강의 링크 보기 ↗
-                    </a>
-                    <span class="learning-status learning-status-progress">
-                      학습 중
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <button class="learning-carousel-btn learning-carousel-btn-next" type="button" aria-label="다음 학습">
-            ›
-          </button>
-        </div>
+      <div class="project-footer"><a class="project-link" href="https://chromewebstore.google.com/detail/pentri/johfegfkdkpbckcekhmkkmhilpmlaeem" target="_blank" rel="noopener noreferrer">Chrome Web Store</a><span class="project-status">v1.10</span></div>
+    </article>
+<article class="project-entry">
+      <div class="project-thumb" aria-hidden="true"><img src="assets/projects/ovenforge-mark.png" width="1254" height="1254" alt="" loading="lazy" decoding="async" /><span class="thumb-name">OvenForge</span></div>
+      <div class="project-body"><h3 class="project-title">OvenForge</h3>
+        <p class="project-desc">ADB 연결, 프로젝트 관리와 기초 정적 분석을 지원하는 Android 보안 진단 도구입니다.</p>
+        <ul class="project-tags"><li>Android</li><li>정적 분석</li><li>개인 프로젝트</li></ul>
       </div>
-    </section>
-
-    <!-- CERTIFICATES SECTION -->
-    <section id="certificates" class="section section-certificates">
-      <div class="section-inner">
-        <header class="certificates-header">
-          <h2 class="section-heading">Certificate</h2>
-          <p class="section-desc">
-            자격증과 어학 성적 등 검증된 역량을 정리한 섹션입니다.<br>
-            실제 증빙 서류는 개인정보 보호를 위해 비공개이며, 필요 시 별도로 제출할 수 있습니다.
-          </p>
-        </header>
-        <div class="achievements-wrapper">
-          <div class="achievements-grid">
-            <!-- 01 -->
-            <article class="achievement-card">
-              <div class="achievement-badge">
-                <img src="assets/achievements/badge-toeic.png" alt="TOEIC" />
-              </div>
-              <span class="achievement-mobile-label">TOEIC 900</span>
-              <div class="achievement-tooltip">
-                <h3 class="achievement-title">TOEIC 900점</h3>
-                <p class="achievement-meta">달성일: 25.05.31 · 상태: 900점</p>
-                <p class="achievement-desc">
-                  TOEIC 정기시험에서 900점을 취득하여 영문 보안 문서·리포트·레퍼런스를 무리 없이 읽고 이해할 수 있는 수준의 리딩·리스닝 역량을 검증받았습니다.
-                </p>
-              </div>
-            </article>
-
-            <!-- 02 -->
-            <article class="achievement-card is-expired">
-              <div class="achievement-badge">
-                <img src="assets/achievements/badge-opic.png" alt="OPIc" />
-              </div>
-              <span class="achievement-mobile-label">OPIc IH · 만료</span>
-              <div class="achievement-tooltip">
-                <h3 class="achievement-title">OPIc Intermediate High</h3>
-                <p class="achievement-meta">달성일: 24.03.17 · 상태: 만료</p>
-                <p class="achievement-desc">
-                  OPIc에서 Intermediate High 등급을 취득해 회의·협업 상황에서 영어로 의견을 설명하고 조율할 수 있는 기본 커뮤니케이션 능력을 갖추었습니다.
-                </p>
-              </div>
-            </article>
-
-            <!-- 03 -->
-            <article class="achievement-card">
-              <div class="achievement-badge">
-                <img src="assets/achievements/badge-nt2.png" alt="NT2" />
-              </div>
-              <span class="achievement-mobile-label">네트워크관리사 2급</span>
-              <div class="achievement-tooltip">
-                <h3 class="achievement-title">네트워크 관리사 2급</h3>
-                <p class="achievement-meta">달성일: 24.07.02 · 상태: 취득</p>
-                <p class="achievement-desc">
-                  네트워크관리사 2급을 취득해 TCP/IP, 라우팅, 스위칭, 장비 설정 등 기본 네트워크 인프라 구성·운영 능력을 검증받았습니다.
-                </p>
-              </div>
-            </article>
-
-            <!-- 04 -->
-            <article class="achievement-card">
-              <div class="achievement-badge">
-                <img src="assets/achievements/badge-InfoSec.png" alt="InfoSec" />
-              </div>
-              <span class="achievement-mobile-label">정보보안기사 필기</span>
-              <div class="achievement-tooltip">
-                <h3 class="achievement-title">정보보안기사 필기 합격</h3>
-                <p class="achievement-meta">달성일: 25.03.14 · 상태: 필기 합격</p>
-                <p class="achievement-desc">
-                  정보보안기사 필기 시험에 합격하여 시스템·네트워크·애플리케이션·관리 보안 전반에 대한 이론과 표준 보안 절차에 대한 이해도를 인정받았습니다.
-                  실기 준비와 연계해 내용을 실무 관점에서 재정리하고 있습니다.
-                </p>
-              </div>
-            </article>
-
-            <!-- 05 -->
-            <article class="achievement-card">
-              <div class="achievement-badge">
-                <img src="assets/achievements/badge-info-processing.png" alt="정보처리기사" />
-              </div>
-              <span class="achievement-mobile-label">정보처리기사</span>
-              <div class="achievement-tooltip">
-                <h3 class="achievement-title">정보처리기사</h3>
-                <p class="achievement-meta">달성일: 2026.06.12 · 상태: 취득</p>
-                <p class="achievement-desc">
-                  정보처리기사를 취득하여 소프트웨어 설계·개발, 데이터베이스, 프로그래밍 언어 활용 및 정보시스템 구축·관리 전반의 역량을 검증받았습니다.
-                </p>
-              </div>
-            </article>
-
-          </div>
-        </div>
+      <div class="project-footer"><span class="project-link-disabled">비공개 프로젝트</span><span class="project-status">개발 중</span></div>
+    </article>
+<article class="project-entry">
+      <div class="project-thumb" aria-hidden="true"><img src="assets/projects/owasp-mark.png" width="1254" height="1254" alt="" loading="lazy" decoding="async" /><span class="thumb-name">OWASP Top 10 2025</span></div>
+      <div class="project-body"><h3 class="project-title"><a href="https://github.com/O-SQZ/Top10-ko" target="_blank" rel="noopener noreferrer">OWASP Top 10 2025 한국어 번역</a></h3>
+        <p class="project-desc">OWASP Top 10 2025 한국어 번역과 검수에 기여한 포크 저장소입니다.</p>
+        <ul class="project-tags"><li>웹 보안</li><li>GitHub</li><li>OWASP</li></ul>
       </div>
-    </section>
-
-    <!-- ACHIEVEMENTS SECTION -->
-    <section id="achievements" class="section section-achievements-hub">
-      <div class="section-inner">
-        <header class="achievements-hub-header">
-          <h2 class="section-heading">Achievements</h2>
-          <p class="section-desc">
-            워게임 성과와 꾸준히 작성한 보안 기술 기록을 모았습니다.<br>
-            <a href="https://github.com/with-developer/dreamhack-readme-stats"><i>Stats by
-                dreamhack-readme-stats</i></a>
-          </p>
-        </header>
-
-        <div class="achievement-platform-grid">
-          <article class="achievement-platform-card achievement-platform-card-live">
-            <div class="achievement-platform-heading">
-              <div>
-                <span class="achievement-platform-label">WARGAME</span>
-                <h3>Dreamhack</h3>
-              </div>
-              <span class="achievement-platform-status">LIVE</span>
-            </div>
-            <div class="achievement-platform-stats">
-              <a href="https://dreamhack.io/users/31767" target="_blank" rel="noreferrer">
-                <img class="achievement-stat-img" src="https://dreamhack-readme-stats.vercel.app/api/stats?username=OSQZ"
-                  alt="Dreamhack Wargame Stats" />
-              </a>
-              <a href="https://dreamhack.io/users/31767" target="_blank" rel="noreferrer">
-                <img class="achievement-stat-img" src="https://dreamhack-readme-stats.vercel.app/api/most-solved?username=OSQZ"
-                  alt="Dreamhack Most Solved Categories" />
-              </a>
-            </div>
-            <a href="https://dreamhack.io/users/31767" target="_blank" rel="noreferrer" class="achievement-platform-link">
-              Dreamhack 프로필 <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="achievement-platform-card achievement-platform-card-compact">
-            <span class="achievement-platform-label">TECH BLOG</span>
-            <img class="achievement-platform-badge" src="assets/achievements/badge-blog.png" alt="Blog 100 posts badge" />
-            <h3>포스팅 100개 이상</h3>
-            <p>보안, 워게임, 자격증 및 프로젝트 학습 기록을 꾸준히 작성했습니다.</p>
-            <span class="achievement-platform-date">2026.01.19 달성</span>
-          </article>
-
-        </div>
+      <div class="project-footer"><a class="project-link" href="https://github.com/O-SQZ/Top10-ko" target="_blank" rel="noopener noreferrer">GitHub</a><span class="project-status">Fork · 번역 기여</span></div>
+    </article>
+<article class="project-entry">
+      <div class="project-thumb" aria-hidden="true"><img src="assets/projects/reporter-mark.png" width="1254" height="1254" alt="" loading="lazy" decoding="async" /><span class="thumb-name">Top10 Mapping Reporter</span></div>
+      <div class="project-body"><h3 class="project-title"><a href="https://github.com/O-SQZ/Top10-Mapping-Reporter" target="_blank" rel="noopener noreferrer">Top10 Mapping Reporter</a></h3>
+        <p class="project-desc">웹 서비스에서 확인 가능한 보안 설정을 점검하고, 근거를 OWASP Top 10 2025 항목에 매핑하는 CLI 도구입니다.</p>
+        <ul class="project-tags"><li>웹 보안</li><li>자동화</li><li>GitHub</li><li>OWASP</li></ul>
       </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <!-- 좌측: 타이틀 + 카피라이트 -->
-        <div class="footer-left">
-          <div class="footer-title">
-            <span class="footer-title-brand">OSQZ</span>
-            <span class="footer-title-sub">SECURITY PORTFOLIO</span>
-          </div>
-          <p class="footer-copy">
-            © <span class="footer-copy-owner">OSQZ</span>. All rights reserved.
-            본 포트폴리오의 모든 콘텐츠 및 이미지는 OSQZ에게 권리가 있으며, 무단 복제 및 배포를 금합니다.
-          </p>
-        </div>
-
-        <!-- 중앙: 로고 -->
-        <div class="footer-center">
-          <img src="assets/OSQZ_logo.png" alt="OSQZ Logo" class="footer-logo" />
-        </div>
-
-        <!-- 우측: 링크 -->
-        <div class="footer-right">
-          <div class="footer-links">
-            <a href="mailto:max5131004@gmail.com" class="chip chip-footer" target="_blank" rel="noreferrer">
-              <span class="chip-icon-circle chip-icon-footer">
-                <img src="assets/icon-gmail.png" alt="Gmail" />
-              </span>
-              <span>이메일</span>
-            </a>
-            <a href="https://github.com/O-SQZ" class="chip chip-footer" target="_blank" rel="noreferrer">
-              <span class="chip-icon-circle chip-icon-footer">
-                <img src="assets/icon-github.png" alt="GitHub" />
-              </span>
-              <span>GitHub</span>
-            </a>
-            <a href="https://o-sqz.tistory.com/" class="chip chip-footer" target="_blank" rel="noreferrer">
-              <span class="chip-icon-circle chip-icon-footer">
-                <img src="assets/icon-tistory.png" alt="Tistory" />
-              </span>
-              <span>Blog</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </main>
-  <script src="script.js"></script>
+      <div class="project-footer"><a class="project-link" href="https://github.com/O-SQZ/Top10-Mapping-Reporter" target="_blank" rel="noopener noreferrer">GitHub</a><span class="project-status">v0.1 공개</span></div>
+    </article></div>
+      </section>
+      <section id="research" class="section" aria-labelledby="research-heading">
+        <div class="section-heading"><svg class="icon section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 1h8v3h-1v5l6.5 10.8a2.1 2.1 0 0 1-1.8 3.2H4.3a2.1 2.1 0 0 1-1.8-3.2L9 9V4H8ZM11 4h2v5.6l3.3 5.4H7.7L11 9.6ZM10 18a1 1 0 1 0-2 0 1 1 0 0 0 2 0ZM16 20a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z"/></svg><h2 id="research-heading">경험·연구</h2></div><p class="section-note research-placeholder">공개할 수 있는 경험과 개인 연구 기록을 정리할 예정입니다.</p>
+      </section>
+      <section id="learning" class="section" aria-labelledby="learning-heading">
+        <div class="section-heading"><svg class="icon section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 2.5C4.5 1.3 8.4 2 11 4v19c-2.9-1.9-6.1-2.5-10-1.5ZM13 4c2.6-2 6.5-2.7 10-1.5v19c-3.9-1-7.1-.4-10 1.5ZM4 8h4v2H4ZM4 12h4v2H4ZM16 8h4v2h-4ZM16 12h4v2h-4Z"/></svg><h2 id="learning-heading">학습</h2></div><div class="learning-list"><article class="learning-entry">
+      <div class="learning-thumb"><img class="learning-thumb-img" src="assets/learning/01_linux.png" alt="" loading="lazy" decoding="async" /></div>
+      <div class="learning-meta"><span class="learning-period">2024.08.26 ~ 2024.10.29</span><ul class="learning-tags"><li>모의해킹</li><li>리눅스</li></ul></div>
+      <h3 class="learning-title"><a href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5B%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9%EC%9C%BC%EB%A1%9C%20%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94%20%EB%A6%AC%EB%88%85%EC%8A%A4%20%EC%84%9C%EB%B2%84%20%ED%95%B4%ED%82%B9%EA%B3%BC%20%EB%B3%B4%EC%95%88%5D%20%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0" target="_blank" rel="noopener noreferrer">모의해킹으로 알아보는 리눅스 서버 해킹과 보안</a></h3>
+      <p class="learning-desc">리눅스 서버 환경을 직접 구축하고 SSH, 웹 서비스, 파일 권한 등 핵심 요소를 중심으로 취약점 진단과 모의해킹 실습을 진행했습니다. 각 단계별 공격·방어 과정을 블로그에 정리하며 리눅스 기반 인프라 보안 개념을 정리했습니다.</p>
+      <div class="learning-footer"><a class="learning-link" href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5B%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9%EC%9C%BC%EB%A1%9C%20%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94%20%EB%A6%AC%EB%88%85%EC%8A%A4%20%EC%84%9C%EB%B2%84%20%ED%95%B4%ED%82%B9%EA%B3%BC%20%EB%B3%B4%EC%95%88%5D%20%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0" target="_blank" rel="noopener noreferrer">학습 기록 보기</a><span class="learning-status">완료</span></div>
+    </article>
+<article class="learning-entry">
+      <div class="learning-thumb"><img class="learning-thumb-img" src="assets/learning/02_goorm.png" alt="" loading="lazy" decoding="async" /></div>
+      <div class="learning-meta"><span class="learning-period">2023.12.08 ~ 2024.06.24</span><ul class="learning-tags"><li>모의해킹</li><li>웹</li><li>네트워크</li><li>리눅스</li></ul></div>
+      <h3 class="learning-title"><a href="https://deepdive.goorm.io/informationsecurity" target="_blank" rel="noopener noreferrer">정보보호 전문가 양성 마스터 클래스 4회차</a></h3>
+      <p class="learning-desc">구름 정보보호 전문가 양성 마스터 클래스에 참여하여 웹·네트워크·시스템·모의해킹 전반을 커리큘럼에 따라 학습했습니다. 실습 위주의 과정과 팀 프로젝트를 통해 실무형 보안 분석 및 리포트 작성 경험을 쌓았습니다.</p>
+      <div class="learning-footer"><a class="learning-link" href="https://deepdive.goorm.io/informationsecurity" target="_blank" rel="noopener noreferrer">과정 소개 보기</a><span class="learning-status">수료</span></div>
+    </article>
+<article class="learning-entry">
+      <div class="learning-thumb"><img class="learning-thumb-img" src="assets/learning/03_knockon.png" alt="" loading="lazy" decoding="async" /></div>
+      <div class="learning-meta"><span class="learning-period">2024.11.01 ~ 2025.02.05</span><ul class="learning-tags"><li>모의해킹</li><li>웹</li><li>리눅스</li></ul></div>
+      <h3 class="learning-title"><a href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5BKnockOn%20Bootcamp%203%EA%B8%B0%5D%20%EB%94%B0%EB%9D%BC%EC%9E%A1%EA%B8%B0" target="_blank" rel="noopener noreferrer">ELITE WHITE HACKER Bootcamp 3기</a></h3>
+      <p class="learning-desc">KnockOn Elite White Hacker Bootcamp 3기에 참여하여 웹 해킹 이론과 워게임 풀이, 실무형 침해사고 분석 과정을 경험했습니다. 라즈베리파이로 LAMP 서버를 구성하고 자체 제작 웹 서비스를 대상으로 취약점 진단과 모의해킹을 수행했습니다.</p>
+      <div class="learning-footer"><a class="learning-link" href="https://o-sqz.tistory.com/category/%E2%96%B8Security%20Study/%E2%9C%85%5BKnockOn%20Bootcamp%203%EA%B8%B0%5D%20%EB%94%B0%EB%9D%BC%EC%9E%A1%EA%B8%B0" target="_blank" rel="noopener noreferrer">학습 기록 보기</a><span class="learning-status">수료</span></div>
+    </article>
+<article class="learning-entry">
+      <div class="learning-thumb"><img class="learning-thumb-img" src="https://cdn.inflearn.com/public/courses/332385/cover/ebc3a123-0683-4a4b-9891-acba59249eb4/332385.png?f=avif&amp;w=295" alt="" loading="lazy" decoding="async" /></div>
+      <div class="learning-meta"><ul class="learning-tags"><li>모의해킹</li><li>웹</li><li>네트워크</li><li>리눅스</li></ul></div>
+      <h3 class="learning-title"><a href="https://www.inflearn.com/course/%ED%98%B8%EC%8A%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9-%EA%B8%B0%EC%B4%88" target="_blank" rel="noopener noreferrer">BHPT - 호스트 기반 모의해킹 기초</a></h3>
+      <p class="learning-desc">실제 공격자들이 사이버 공격을 어떻게 진행하는지 궁금하셨나요? BHPT는 온-디맨드(On-demand) 랩(Lab)을 활용해 특정 호스트를 대상으로 모의해킹을 수행하며 취약점을 발견·공격·보고·대응하는 방법론을 배우는 실습 위주의 종합 강의입니다.</p>
+      <div class="learning-footer"><a class="learning-link" href="https://www.inflearn.com/course/%ED%98%B8%EC%8A%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9-%EA%B8%B0%EC%B4%88" target="_blank" rel="noopener noreferrer">강의 링크 보기</a><span class="learning-status">학습 중</span></div>
+    </article></div>
+      </section>
+      <section id="certificates" class="section" aria-labelledby="certificates-heading">
+        <div class="section-heading"><svg class="icon section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM5.8 12l4 4 8.4-8.4-1.8-1.8-6.6 6.6-2.2-2.2Z"/></svg><h2 id="certificates-heading">자격</h2></div>
+        <ul class="certificate-list"><li class="certificate-item"><span class="certificate-mark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM5.8 12l4 4 8.4-8.4-1.8-1.8-6.6 6.6-2.2-2.2Z"/></svg></span><h3>TOEIC 900</h3><time datetime="2025-05-31">2025.05.31</time></li><li class="certificate-item"><span class="certificate-mark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM5.8 12l4 4 8.4-8.4-1.8-1.8-6.6 6.6-2.2-2.2Z"/></svg></span><h3>네트워크 관리사 2급</h3><time datetime="2024-07-02">2024.07.02</time></li><li class="certificate-item"><span class="certificate-mark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM5.8 12l4 4 8.4-8.4-1.8-1.8-6.6 6.6-2.2-2.2Z"/></svg></span><h3>정보처리기사</h3><time datetime="2026-06-12">2026.06.12</time></li></ul>
+      </section>
+      <footer class="site-footer"><p>© OSQZ</p><a href="#intro">맨 위로</a></footer>
+    </main>
+  </div>
 </body>
-
 </html>
