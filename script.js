@@ -25,4 +25,11 @@ function requestUpdate() {
 window.addEventListener("scroll", requestUpdate, { passive: true });
 window.addEventListener("resize", requestUpdate);
 window.addEventListener("load", requestUpdate);
+
+// Both language versions are real pages; preserve the reading position on swap.
+document.querySelectorAll(".language-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    link.hash = links.find((item) => item.getAttribute("aria-current") === "location")?.hash || "#intro";
+  });
+});
 updateNavigation();

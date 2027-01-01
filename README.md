@@ -16,7 +16,7 @@
 
 ## 로컬 미리보기와 배포
 
-별도 빌드 도구가 없는 HTML/CSS/JavaScript 정적 사이트입니다. `index.html`, `styles.css`, `script.js` 및 `assets/`가 함께 있어야 합니다.
+별도 빌드 도구가 없는 HTML/CSS/JavaScript 정적 사이트입니다. 한국어는 `index.html`, 영어는 `en.html`이며 `styles.css`, `script.js`, `assets/`를 공유합니다.
 
 저장소 루트에서 다음 명령으로 미리볼 수 있습니다.
 
@@ -26,7 +26,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 브라우저에서 http://127.0.0.1:8000 을 엽니다. GitHub Pages의 저장소 하위 경로(`/portfolio/`)에서도 동작하도록 로컬 파일은 상대 경로를 사용합니다. 배포 소스는 저장소의 **Settings → Pages**에서 확인합니다.
 
-콘텐츠는 `index.html`, 색상·레이아웃은 `styles.css`에서 관리합니다. `script.js`는 목차에서 현재 섹션을 표시합니다. 목차는 모바일에서도 항상 표시되며 JavaScript 없이 모든 콘텐츠와 탐색 링크를 사용할 수 있습니다.
+콘텐츠를 수정할 때는 `index.html`과 `en.html`에 함께 반영합니다. 색상·레이아웃은 `styles.css`에서 관리합니다. `script.js`는 목차에서 현재 섹션을 표시하고 언어 전환 시 읽던 섹션을 유지합니다. 목차와 언어 전환은 JavaScript 없이도 사용할 수 있습니다.
 
 ## 디자인 참고
 
@@ -35,7 +35,11 @@ python -m http.server 8000 --bind 127.0.0.1
 - [Jason Santa Maria의 v4 포트폴리오 보존본](https://v4.jasonsantamaria.com/portfolio/): 작은 작품 이미지, 명확한 제목, 일반적인 텍스트 링크.
 - [Daniel Eden의 2021년 회고에 수록된 과거 사이트 기록](https://daneden.me/blog/2021/redesign): 개인 소개와 작업이 중심이 되는 구성, 간결한 목차와 구분선.
 
-이 사이트는 왼쪽의 이름·목차·연락처와 오른쪽의 본문으로 구성합니다. 주황색은 이름 표기와 링크에 사용하고, 프로젝트는 기존 이미지를 작은 썸네일로 둔 목록으로 표시합니다. 다른 사이트의 코드나 이미지 자산은 사용하지 않습니다.
+이 사이트는 왼쪽의 원본 삼각형 로고·이름·목차·연락처와 오른쪽의 본문으로 구성합니다. 큰 섹션은 굵은 경계선과 투톤 아이콘으로, 개별 기록은 가는 선으로 구분합니다. 메일 주소는 화면에 노출하지 않고 아이콘의 `mailto:` 링크로 연결합니다.
+
+프로젝트 썸네일은 기존 이미지를 바탕으로 정리한 평면 로고와 실제 텍스트 이름으로 구성합니다. 네온·부제·배경 장식을 제거한 로고는 `assets/projects/*-mark.png`에 있습니다. 원본 파일은 보존했습니다. 로고 정리에는 내장 image_gen 이미지 편집 도구를 사용했습니다.
+
+GitHub·Tistory 아이콘의 기본 경로는 [Simple Icons](https://github.com/simple-icons/simple-icons)의 [CC0 라이선스](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md) 자산을 사용했습니다. UI 아이콘 원본은 `assets/icons.svg`에 보관하며, 로딩 시점과 무관하게 표시되도록 각 페이지에 인라인 SVG로 포함합니다. 참고한 포트폴리오의 코드나 이미지 자산은 사용하지 않습니다.
 
 ## 공개 프로젝트
 
