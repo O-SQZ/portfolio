@@ -9,9 +9,10 @@
   --rule: #484842;
   --section-rule: #756d5e;
   --entry-rule: #3c3c36;
-  --reading-width: 1060px;
+  --reading-width: 1140px;
 }
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-padding-top: 40px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; }
@@ -27,7 +28,8 @@ main:focus { outline: none; }
 .skip-link:focus { transform: none; }
 
 /* Identity, document navigation, and contact information. */
-.page-layout { width: min(var(--reading-width), calc(100% - 96px)); margin: 76px auto 44px; display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 80px; align-items: start; }
+.page-layout { width: min(var(--reading-width), calc(100% - 96px)); margin: 76px auto 44px; display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 64px; align-items: start; }
+main { min-width: 0; }
 .sidebar { position: sticky; top: 32px; }
 .brand-mark { display: block; width: 88px; height: 88px; margin-bottom: 18px; }
 .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
@@ -49,6 +51,10 @@ main:focus { outline: none; }
 .contact a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; color: var(--orange); text-decoration: none; }
 .contact a:hover { opacity: .8; }
 .icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; color: var(--orange); }
+.sidebar-tools { display: flex; align-items: center; flex-wrap: wrap; column-gap: 20px; }
+.print-button { display: inline-flex; align-items: center; gap: 9px; margin-top: 13px; padding: 8px 10px; border: 1px solid var(--section-rule); background: transparent; color: var(--secondary); font: inherit; font-size: 13px; cursor: pointer; }
+.print-button:hover { border-color: var(--orange); color: var(--ink); }
+.print-site { display: none; }
 html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 
 /* Plain headings and compact factual records. */
@@ -64,17 +70,15 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 .profile-facts strong { font-weight: 500; }
 .fact-date { display: inline-block; margin-left: 17px; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
 .fact-note { display: block; color: var(--quiet); font-size: 13px; margin-top: 2px; }
-.focus-list { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; column-gap: 0; }
-.focus-list li:not(:last-child)::after { content: " / "; white-space: pre; color: var(--quiet); margin-inline: 5px; }
 .section-note { margin-top: -9px; color: var(--secondary); font-size: 15px; }
 
-/* Project index with small existing images beside the written records. */
+/* Each thumbnail shares the height of its project record. */
 .project-list { margin-top: 27px; }
-.project-entry { display: grid; grid-template-columns: minmax(0, 1fr) 170px; column-gap: 30px; }
+.project-entry { display: grid; grid-template-columns: minmax(0, 1fr) 200px; grid-template-rows: 1fr auto; column-gap: 28px; }
 .project-entry + .project-entry { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--entry-rule); }
-.project-thumb { grid-column: 2; grid-row: 1 / 3; align-self: start; margin-top: 4px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; background: #1d1d1b; }
-.project-thumb img { width: 48px; height: 48px; flex: 0 0 48px; object-fit: contain; }
-.thumb-name { color: var(--ink); font: 600 13px/1.4 "Segoe UI", Arial, sans-serif; overflow-wrap: normal; }
+.project-thumb { grid-column: 2; grid-row: 1 / 3; align-self: stretch; min-height: 164px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 20px 14px; border: 1px solid #82796a; background: #1d1d1b; text-align: center; }
+.project-thumb img { width: 76px; height: 76px; flex: 0 0 76px; object-fit: contain; }
+.thumb-name { color: var(--ink); font: 600 14px/1.5 "Segoe UI", Arial, sans-serif; overflow-wrap: normal; }
 .project-body { grid-column: 1; grid-row: 1; min-width: 0; }
 .project-title { font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
 .project-title a { color: var(--ink); text-decoration-color: var(--quiet); }
@@ -86,28 +90,42 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 .project-link { display: inline-block; padding-block: 3px; }
 .project-link-disabled, .project-status { color: var(--quiet); }
 
-/* Learning records retain their original descriptions and links. */
-.learning-entry { position: relative; }
-.learning-entry + .learning-entry { margin-top: 33px; padding-top: 29px; border-top: 1px solid var(--entry-rule); }
-.learning-thumb { position: absolute; top: 4px; right: 0; width: 72px; height: 44px; }
-.learning-entry + .learning-entry .learning-thumb { top: 33px; }
+/* A chronological learning track, with native horizontal scrolling. */
+.roadmap-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: -8px; margin-bottom: 23px; }
+.roadmap-toolbar .section-note { margin: 0; font-size: 14px; }
+.roadmap-actions { display: flex; gap: 7px; flex: 0 0 auto; }
+.roadmap-actions button { display: grid; place-items: center; width: 38px; height: 38px; padding: 6px; border: 1px solid var(--section-rule); background: transparent; cursor: pointer; }
+.roadmap-actions button:hover:not(:disabled) { border-color: var(--orange); }
+.roadmap-actions button:disabled { opacity: .35; cursor: default; }
+.roadmap-viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-color: var(--section-rule) var(--paper); scrollbar-width: thin; padding: 4px 0 15px; }
+.roadmap-track { display: flex; align-items: stretch; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.roadmap-step { flex: 0 0 calc((100% - 28px) / 2); min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
+.roadmap-marker { position: relative; padding-bottom: 31px; margin-bottom: 24px; }
+.roadmap-marker::after { position: absolute; content: ""; height: 2px; left: 6px; right: -34px; bottom: 5px; background: var(--section-rule); }
+.roadmap-step:last-child .roadmap-marker::after { right: 0; }
+.roadmap-year { color: var(--secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.roadmap-node { position: absolute; left: 0; bottom: 0; z-index: 1; width: 12px; height: 12px; border: 2px solid var(--orange); border-radius: 50%; background: var(--paper); }
+.is-current .roadmap-node { background: var(--orange); }
+.is-current .roadmap-year { color: var(--orange); }
+.learning-entry { position: relative; display: flex; flex-direction: column; flex: 1; padding-right: 14px; }
+.learning-thumb { position: absolute; top: 0; right: 14px; width: 60px; height: 40px; }
 .learning-thumb-img { width: 100%; height: 100%; object-fit: contain; }
-.learning-meta { min-height: 45px; padding-right: 92px; color: var(--quiet); font-size: 12px; line-height: 1.6; }
+.learning-meta { min-height: 54px; padding-right: 76px; color: var(--quiet); font-size: 12px; line-height: 1.6; }
 .learning-period { font-variant-numeric: tabular-nums; }
 .learning-tags { margin-top: 5px; }
-.learning-title { margin-top: 11px; font-size: 17px; font-weight: 600; line-height: 1.6; }
+.learning-title { margin-top: 14px; font-size: 17px; font-weight: 600; line-height: 1.6; }
 .learning-title a { color: var(--ink); text-decoration-color: var(--quiet); }
 .learning-title a:hover { color: var(--orange); text-decoration-color: currentColor; }
-.learning-desc { margin-top: 10px; color: var(--secondary); font-size: 14px; line-height: 1.9; }
-.learning-footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.learning-desc { margin-top: 12px; margin-bottom: 18px; color: var(--secondary); font-size: 14px; line-height: 1.85; }
+.learning-footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: 4px; font-size: 13px; }
 .learning-link { display: inline-block; padding-block: 3px; }
 .learning-status { color: var(--quiet); }
 
 .certificate-list { list-style: none; margin: 0; padding: 0; }
-.certificate-item { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding-block: 13px; }
+.certificate-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding-block: 15px; }
+.certificate-item + .certificate-item { border-top: 1px solid var(--entry-rule); }
 .certificate-item:first-child { padding-top: 0; }
 .certificate-item:last-child { padding-bottom: 0; }
-.certificate-mark { width: 24px; height: 24px; }
 .certificate-item h3 { font-size: 15px; font-weight: 400; }
 .certificate-item time { color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 56px; padding-top: 21px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 12px; }
@@ -115,9 +133,9 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 
 @media (max-width: 1100px) {
   .page-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 48px; }
-  .project-entry { grid-template-columns: minmax(0, 1fr) 140px; gap: 0 24px; }
-  .project-thumb img { width: 39px; height: 39px; flex-basis: 39px; }
-  .thumb-name { font-size: 12px; }
+  .project-entry { grid-template-columns: minmax(0, 1fr) 170px; gap: 0 24px; }
+  .project-thumb img { width: 68px; height: 68px; flex-basis: 68px; }
+  .thumb-name { font-size: 13px; }
   .fact-date { display: block; margin-left: 0; }
 }
 @media (max-width: 800px) {
@@ -132,14 +150,18 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
   .occupation { margin-top: 7px; }
   .language-switch { margin-top: 18px; }
   .contact { margin-top: 5px; }
+  .print-button { margin-top: 5px; }
   .site-nav { flex-direction: row; flex-wrap: wrap; gap: 0 23px; margin-top: 18px; padding-block: 5px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .nav-link { min-height: 42px; font-size: 14px; }
   .section + .section { margin-top: 48px; padding-top: 25px; }
   .section-heading { margin-bottom: 22px; }
   .section h2 { font-size: 22px; }
   .fact-date { display: inline-block; margin-left: 14px; }
-  .project-entry { grid-template-columns: minmax(0, 1fr) 155px; }
+  .project-entry { grid-template-columns: minmax(0, 1fr) 180px; }
   .project-title { font-size: 19px; }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .roadmap-step { flex-basis: 100%; }
 }
 @media (max-width: 560px) {
   body { font-size: 15px; }
@@ -152,19 +174,21 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
   .profile-facts > div { grid-template-columns: 61px minmax(0, 1fr); gap: 9px; }
   .fact-date { display: block; margin-left: 0; font-size: 12px; }
   .fact-note { font-size: 12px; }
-  .focus-list { font-size: 12px; }
   .section-note { font-size: 14px; }
-  .project-entry { display: flow-root; }
-  .project-thumb { float: right; width: 132px; margin: 4px 0 12px 16px; }
-  .project-thumb img { width: 36px; height: 36px; flex-basis: 36px; }
+  .project-entry { grid-template-columns: minmax(0, 1fr) 112px; column-gap: 16px; }
+  .project-thumb { padding: 14px 7px; min-height: 144px; }
+  .project-thumb img { width: 60px; height: 60px; flex-basis: 60px; }
   .thumb-name { font-size: 11px; }
   .project-title { font-size: 18px; }
   .project-desc { font-size: 14px; }
-  .project-footer { clear: both; font-size: 12px; }
+  .project-footer { font-size: 12px; }
   .project-tags { font-size: 11px; }
   .learning-title { font-size: 16px; }
   .learning-desc { font-size: 13px; }
   .learning-footer { font-size: 12px; }
+  .roadmap-toolbar { gap: 12px; }
+  .roadmap-toolbar .section-note { font-size: 13px; }
+  .roadmap-step { flex-basis: 100%; }
   .certificate-item { gap: 9px; }
   .certificate-item h3 { font-size: 13px; }
   .certificate-item time { font-size: 11px; }
@@ -172,15 +196,58 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 @media (min-width: 801px) and (max-height: 740px) {
   .sidebar { position: static; }
 }
+@page { size: A4 portrait; margin: 14mm 16mm; }
 @media print {
-  :root { --paper: #fff; --ink: #111; --secondary: #333; --quiet: #555; --orange: #833900; --rule: #bbb; }
+  :root { color-scheme: light; --paper: #fff; --ink: #161616; --secondary: #333; --quiet: #555; --orange: #93430c; --rule: #aaa; --section-rule: #888; --entry-rule: #ccc; }
+  html { scroll-padding-top: 0; }
+  body { font-size: 10pt; line-height: 1.5; background: #fff; color: #161616; }
+  a { color: inherit; text-decoration-thickness: .5pt; text-underline-offset: 2px; }
+  p { orphans: 3; widows: 3; }
   .page-layout { display: block; width: 100%; margin: 0; }
-  .sidebar { position: static; margin-bottom: 25px; }
-  .identity h1 { display: inline; }
-  .handle { display: inline; margin-left: 12px; }
-  .site-nav, .language-switch, .skip-link, .site-footer > a { display: none; }
-  .contact { margin-top: 10px; }
-  .brand-mark { width: 48px; height: 48px; }
-  .section + .section { margin-top: 28px; padding-top: 20px; }
-  .project-entry, .learning-entry, .certificate-item { break-inside: avoid; }
+  .sidebar { position: static; display: block; margin: 0 0 6mm; padding-bottom: 4mm; border-bottom: 1px solid var(--rule); }
+  .identity { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 48px; height: 48px; margin: 0; flex: 0 0 48px; }
+  .identity h1, html[lang="en"] .identity h1 { display: block; font-size: 22pt; line-height: 1.2; }
+  .handle { display: inline; margin-left: 10px; font-size: 13pt; }
+  .name-en { margin-top: 3px; font-size: 8pt; }
+  .occupation { margin-top: 3px; font-size: 9pt; }
+  .print-site { display: block; margin-top: 8px; font-size: 8pt; }
+  .site-nav, .language-switch, .sidebar-tools, .skip-link, .site-footer, .roadmap-toolbar, .project-thumb, .learning-thumb { display: none !important; }
+  .section + .section { margin-top: 6mm; padding-top: 4mm; border-top-width: 1px; }
+  .section-heading { gap: 9px; margin-bottom: 3mm; break-after: avoid; }
+  .section h2 { font-size: 14pt; }
+  .icon { width: 20px; height: 20px; flex-basis: 20px; }
+  .intro-description { max-width: none; }
+  .intro-description p + p { margin-top: 2mm; }
+  .profile-facts { margin-top: 3mm; font-size: 9pt; }
+  .profile-facts > div { grid-template-columns: 64px minmax(0,1fr); gap: 10px; margin-top: 2mm; }
+  .fact-date { display: inline; margin-left: 12px; font-size: 8pt; }
+  .fact-note { font-size: 8pt; margin-top: 0; }
+  .section-note { font-size: 9pt; margin: 0 0 3mm; }
+  .project-list { margin-top: 3mm; }
+  .project-entry { display: block; break-inside: avoid; }
+  .project-entry + .project-entry { margin-top: 3mm; padding-top: 3mm; }
+  .project-title { font-size: 11pt; }
+  .project-desc { margin-top: 1.5mm; font-size: 9pt; line-height: 1.5; }
+  .project-tags { margin-top: 1mm; font-size: 8pt; }
+  .project-footer { margin-top: 1mm; font-size: 8pt; gap: 4px 14px; }
+  .project-link { padding: 0; }
+  #research { break-before: page; margin-top: 0; padding-top: 0; border-top: 0; }
+  .roadmap-viewport { overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .roadmap-track { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 6mm 7mm; }
+  .roadmap-step { display: block; min-width: 0; break-inside: avoid; }
+  .roadmap-marker { margin-bottom: 2mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--rule); }
+  .roadmap-marker::after, .roadmap-node { display: none; }
+  .roadmap-year { font-size: 9pt; font-weight: 600; }
+  .learning-entry { display: block; padding: 0; }
+  .learning-meta { min-height: 0; padding: 0; font-size: 8pt; }
+  .learning-tags { margin-top: 1mm; font-size: 8pt; }
+  .learning-title { margin-top: 2mm; font-size: 10pt; line-height: 1.4; }
+  .learning-desc { margin: 1.5mm 0; font-size: 9pt; line-height: 1.5; }
+  .learning-footer { margin-top: 1mm; padding: 0; font-size: 8pt; gap: 6px 12px; }
+  .learning-link { padding: 0; }
+  #certificates { break-inside: avoid; }
+  .certificate-item { gap: 14px; padding-block: 2.5mm; break-inside: avoid; }
+  .certificate-item h3 { font-size: 9pt; }
+  .certificate-item time { font-size: 8pt; }
 }
