@@ -237,6 +237,7 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 }
 @page { size: A4 portrait; margin: 14mm 16mm; }
 @media print {
+  *:focus, *:focus-visible { outline: none !important; }
   :root { color-scheme: light; --paper: #fff; --ink: #161616; --secondary: #333; --quiet: #555; --orange: #93430c; --rule: #aaa; --section-rule: #888; --entry-rule: #ccc; }
   html { scroll-padding-top: 0; }
   body { font-size: 10pt; line-height: 1.5; background: #fff; color: #161616; }
