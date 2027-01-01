@@ -41,13 +41,12 @@ updateNavigation();
 const learningRecords = Array.from(document.querySelectorAll('.learning-record'));
 learningRecords.forEach(record => { record.open = false; });
 
+let revealedHash = null;
+
 function revealJourneyTarget(hash) {
   const target = document.getElementById(hash.slice(1));
   if (target?.matches('.learning-record')) target.open = true;
-  document.querySelectorAll('.journey-link').forEach(link => {
-    if (link.hash === hash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  revealedHash = hash;
   return target;
 }
 
@@ -58,8 +57,8 @@ document.querySelectorAll('.journey-link').forEach(link => {
   });
 });
 window.addEventListener('hashchange', () => {
-  const selected = document.querySelector('.journey-link[aria-current="location"]');
-  if (selected?.hash !== location.hash) revealJourneyTarget(location.hash);
+  // The click already opens the record; avoid repeating it on hashchange.
+  if (revealedHash !== location.hash) revealJourneyTarget(location.hash);
 });
 revealJourneyTarget(location.hash);
 

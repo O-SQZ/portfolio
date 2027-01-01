@@ -93,11 +93,11 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 /* One continuous S-shaped overview, followed by the detailed records. */
 .journey-help { margin-bottom: 28px; font-size: 14px; }
 .journey { container-type: inline-size; }
-.journey-map { position: relative; height: 460px; }
-.journey-line { position: absolute; inset: 0; width: 100%; height: 460px; pointer-events: none; }
+.journey-map { position: relative; height: 400px; }
+.journey-line { position: absolute; inset: 0; width: 100%; height: 400px; pointer-events: none; }
 .journey-line path { fill: none; stroke: var(--section-rule); stroke-width: 2; }
 .journey-line-compact { display: none; }
-.journey-list { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-template-rows: 160px 160px 140px; height: 460px; margin: 0; padding: 0 5%; list-style: none; }
+.journey-list { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-template-rows: 140px 140px 120px; height: 400px; margin: 0; padding: 0 5%; list-style: none; }
 .journey-item { position: relative; min-width: 0; grid-column: span 3; }
 .journey-item:nth-child(5) { grid-column: 10 / span 3; grid-row: 2; }
 .journey-item:nth-child(6) { grid-column: 7 / span 3; grid-row: 2; }
@@ -106,19 +106,14 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 .journey-item:nth-child(9) { grid-column: 1 / span 4; grid-row: 3; }
 .journey-item:nth-child(10) { grid-column: 5 / span 4; grid-row: 3; }
 .journey-item:nth-child(11) { grid-column: 9 / span 4; grid-row: 3; }
-.journey-link { position: absolute; top: 0; left: 0; width: 100%; height: 116px; color: var(--secondary); text-decoration: none; text-align: center; }
-.journey-marker { position: absolute; top: 92px; left: calc(50% - 8px); width: 16px; height: 16px; border: 2px solid var(--orange); border-radius: 50%; background: var(--paper); }
-.journey-copy { position: absolute; top: 0; left: 7px; right: 7px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; height: 84px; }
-.journey-kind { color: var(--quiet); font-size: 11px; line-height: 1.4; }
+.journey-link { position: absolute; top: 0; left: 0; width: 100%; height: 96px; color: var(--secondary); text-decoration: none; text-align: center; }
+.journey-marker { position: absolute; top: 72px; left: calc(50% - 8px); width: 16px; height: 16px; border: 2px solid var(--orange); border-radius: 50%; background: var(--paper); }
+.journey-copy { position: absolute; top: 0; left: 7px; right: 7px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; height: 64px; }
 .journey-title { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.4; }
 .journey-when { color: var(--secondary); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.journey-item.is-current .journey-marker { background: var(--orange); }
-.journey-item.is-current .journey-when { color: var(--orange); }
-.journey-link:hover .journey-title, .journey-link[aria-current="location"] .journey-title { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
-.journey-link[aria-current="location"] .journey-marker { background: var(--orange); outline: 2px solid var(--orange); outline-offset: 4px; }
+.journey-link:hover .journey-title { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
 .journey-link:focus-visible { outline: none; }
 .journey-link:focus-visible .journey-copy { outline: 2px solid var(--orange); outline-offset: 5px; }
-.project-entry:target .project-title, .project-entry:target .project-title a, .certificate-item:target h3, .learning-record:target .learning-summary-title { color: var(--orange); }
 
 /* Native disclosures keep learning compact and remain usable without scripts. */
 .learning-record { border-top: 1px solid var(--entry-rule); }
@@ -145,10 +140,10 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
 .learning-link { display: inline-block; padding-block: 3px; }
 .learning-status { color: var(--quiet); }
 @container (max-width: 640px) {
-  .journey-map, .journey-list { height: 590px; }
+  .journey-map, .journey-list { height: 510px; }
   .journey-line-wide { display: none; }
-  .journey-line-compact { display: block; height: 590px; }
-  .journey-list { grid-template-rows: 150px 150px 150px 140px; }
+  .journey-line-compact { display: block; height: 510px; }
+  .journey-list { grid-template-rows: 130px 130px 130px 120px; }
   .journey-item:nth-child(1) { grid-column: 1 / span 4; grid-row: 1; }
   .journey-item:nth-child(2) { grid-column: 5 / span 4; grid-row: 1; }
   .journey-item:nth-child(3) { grid-column: 9 / span 4; grid-row: 1; }
@@ -252,7 +247,7 @@ html[lang="en"] .identity h1 { font-size: 30px; letter-spacing: -.025em; }
   .name-en { margin-top: 3px; font-size: 8pt; }
   .occupation { margin-top: 3px; font-size: 9pt; }
   .print-site { display: block; margin-top: 8px; font-size: 8pt; }
-  .site-nav, .language-switch, .sidebar-tools, .skip-link, .site-footer, #roadmap, .learning-summary, .learning-note, .project-thumb, .learning-thumb { display: none !important; }
+  .site-nav, .language-switch, .sidebar-tools, .skip-link, .site-footer, #roadmap, .learning-summary, .project-thumb, .learning-thumb { display: none !important; }
   .section + .section { margin-top: 6mm; padding-top: 4mm; border-top-width: 1px; }
   .section-heading { gap: 9px; margin-bottom: 3mm; break-after: avoid; }
   .section h2 { font-size: 14pt; }
